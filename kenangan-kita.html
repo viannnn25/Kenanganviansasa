@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kenangan Kita 💕</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink-light:#ffe4e9;
+    --pink:#ffb6c1;
+    --pink-hot:#ff69b4;
+    --pink-deep:#c2185b;
+    --gold:#d4af6a;
+    --cream:#fff9f7;
+    --text:#5b2c3a;
+    --text-soft:#8a5a6b;
+    --shadow: 0 10px 30px rgba(194, 24, 91, 0.15);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Poppins', sans-serif;
+    color:var(--text);
+    background:var(--cream);
+    overflow-x:hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ===== Floating hearts ===== */
+  .floating-hearts{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:1;
+  }
+  .heart-particle{
+    position:absolute;
+    bottom:-10%;
+    font-size:1.2rem;
+    color:rgba(255,105,180,0.35);
+    animation-name:floatUp;
+    animation-timing-function:ease-in;
+    animation-iteration-count:infinite;
+    user-select:none;
+  }
+  @keyframes floatUp{
+    0%{ transform:translateY(0) translateX(0) rotate(0deg); opacity:0; }
+    10%{ opacity:1; }
+    90%{ opacity:0.6; }
+    100%{ transform:translateY(-115vh) translateX(20px) rotate(25deg); opacity:0; }
+  }
+
+  /* ===== Hero ===== */
+  .hero{
+    position:relative;
+    z-index:2;
+    text-align:center;
+    padding:4.5rem 1.5rem 3.5rem;
+    background:linear-gradient(160deg, var(--pink-light) 0%, var(--pink) 55%, var(--pink-hot) 100%);
+    border-bottom-left-radius:50% 40px;
+    border-bottom-right-radius:50% 40px;
+    overflow:hidden;
+  }
+  .hero-decor-line{
+    position:absolute;
+    top:1.5rem; left:50%;
+    transform:translateX(-50%);
+    width:120px;
+    opacity:0.7;
+  }
+  .edit-hero-btn{
+    position:absolute;
+    top:1.2rem; right:1.2rem;
+    width:38px; height:38px;
+    border-radius:50%;
+    border:none;
+    background:rgba(255,255,255,0.55);
+    backdrop-filter:blur(4px);
+    color:var(--pink-deep);
+    font-size:1rem;
+    cursor:pointer;
+    box-shadow:0 4px 12px rgba(194,24,91,0.2);
+    transition:transform .2s ease, background .2s ease;
+  }
+  .edit-hero-btn:hover{ transform:scale(1.08) rotate(-8deg); background:#fff; }
+
+  .couple-names{
+    font-family:'Dancing Script', cursive;
+    font-weight:700;
+    font-size:clamp(2.6rem, 8vw, 4.2rem);
+    margin:0.6rem 0 0.3rem;
+    color:#7a1d47;
+    text-shadow:0 2px 12px rgba(255,255,255,0.5);
+  }
+  .since-date{
+    font-family:'Playfair Display', serif;
+    font-style:italic;
+    font-size:1.05rem;
+    margin:0 0 1.6rem;
+    color:#7a3350;
+  }
+
+  .duration-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:0.6rem;
+    padding:0.9rem 1.6rem;
+    background:var(--cream);
+    border:1.5px solid var(--gold);
+    border-radius:999px;
+    box-shadow:var(--shadow);
+    font-family:'Playfair Display', serif;
+    font-weight:600;
+    font-size:0.95rem;
+    color:var(--pink-deep);
+  }
+  .duration-badge .pulse-heart{
+    font-size:1.1rem;
+    animation:pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{ transform:scale(1); }
+    50%{ transform:scale(1.25); }
+  }
+
+  /* ===== Wave divider with hearts ===== */
+  .divider{
+    position:relative;
+    display:flex;
+    justify-content:center;
+    margin:-8px 0 1.5rem;
+    z-index:2;
+  }
+  .divider svg{ width:140px; opacity:0.55; }
+
+  /* ===== Gallery section ===== */
+  main{ position:relative; z-index:2; max-width:1100px; margin:0 auto; padding:0 1.2rem 6rem; }
+
+  .gallery-header{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:0.8rem;
+    margin:2.2rem 0 1.4rem;
+  }
+  .gallery-header h2{
+    font-family:'Playfair Display', serif;
+    font-size:1.7rem;
+    margin:0;
+    color:var(--pink-deep);
+  }
+  .gallery-controls{ display:flex; align-items:center; gap:0.8rem; flex-wrap:wrap; }
+  .counter{
+    font-size:0.85rem;
+    color:var(--text-soft);
+    background:var(--pink-light);
+    padding:0.35rem 0.8rem;
+    border-radius:999px;
+  }
+  select#sortSelect{
+    font-family:'Poppins', sans-serif;
+    font-size:0.85rem;
+    padding:0.4rem 0.7rem;
+    border-radius:999px;
+    border:1px solid var(--pink);
+    background:#fff;
+    color:var(--text);
+    cursor:pointer;
+  }
+
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(230px, 1fr));
+    gap:1.3rem;
+  }
+
+  .photo-card{
+    position:relative;
+    border-radius:18px;
+    overflow:hidden;
+    background:#fff;
+    box-shadow:0 6px 18px rgba(194,24,91,0.12);
+    cursor:pointer;
+    opacity:0;
+    transform:translateY(24px) scale(0.97);
+    transition:transform .35s ease, box-shadow .35s ease;
+  }
+  .photo-card.in-view{
+    animation:cardIn .6s ease forwards;
+  }
+  @keyframes cardIn{
+    to{ opacity:1; transform:translateY(0) scale(1); }
+  }
+  .photo-card:hover{
+    transform:translateY(-4px) scale(1.02);
+    box-shadow:0 14px 30px rgba(194,24,91,0.25);
+  }
+  .photo-card .photo-img-wrap{
+    position:relative;
+    width:100%;
+    aspect-ratio:4/5;
+    overflow:hidden;
+  }
+  .photo-card img{
+    width:100%; height:100%;
+    object-fit:cover;
+    display:block;
+    transition:transform .4s ease;
+  }
+  .photo-card:hover img{ transform:scale(1.08); }
+  .photo-card .overlay{
+    position:absolute; inset:0;
+    background:linear-gradient(to top, rgba(194,24,91,0.55), rgba(255,105,180,0.05) 55%);
+    opacity:0;
+    transition:opacity .3s ease;
+  }
+  .photo-card:hover .overlay{ opacity:1; }
+  .photo-caption{
+    padding:0.8rem 0.9rem 1rem;
+  }
+  .photo-caption .desc{
+    font-size:0.88rem;
+    color:var(--text);
+    margin:0 0 0.25rem;
+    display:-webkit-box;
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+  }
+  .photo-caption .date{
+    font-size:0.72rem;
+    color:var(--text-soft);
+    font-style:italic;
+  }
+
+  .empty-state{
+    text-align:center;
+    color:var(--text-soft);
+    font-family:'Playfair Display', serif;
+    font-style:italic;
+    padding:3rem 1rem;
+    display:none;
+  }
+
+  /* ===== FAB ===== */
+  .fab{
+    position:fixed;
+    bottom:1.6rem; right:1.6rem;
+    z-index:50;
+    background:linear-gradient(135deg, var(--pink-hot), var(--pink-deep));
+    color:#fff;
+    border:none;
+    border-radius:999px;
+    padding:0.95rem 1.4rem;
+    font-family:'Poppins', sans-serif;
+    font-weight:500;
+    font-size:0.92rem;
+    display:flex;
+    align-items:center;
+    gap:0.4rem;
+    box-shadow:0 8px 22px rgba(194,24,91,0.4);
+    cursor:pointer;
+    transition:transform .2s ease;
+  }
+  .fab:hover{ transform:translateY(-3px) scale(1.03); }
+  .fab .plus{ font-size:1.2rem; line-height:1; }
+
+  /* ===== Modals ===== */
+  .modal-overlay{
+    position:fixed; inset:0;
+    background:rgba(122,29,71,0.35);
+    backdrop-filter:blur(3px);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:100;
+    padding:1rem;
+  }
+  .modal-overlay.open{ display:flex; }
+  .modal{
+    background:#fff;
+    border-radius:20px;
+    padding:1.6rem;
+    width:100%;
+    max-width:420px;
+    max-height:88vh;
+    overflow-y:auto;
+    box-shadow:0 20px 50px rgba(122,29,71,0.35);
+    position:relative;
+    animation:modalIn .25s ease;
+  }
+  @keyframes modalIn{
+    from{ opacity:0; transform:translateY(12px) scale(0.98); }
+    to{ opacity:1; transform:translateY(0) scale(1); }
+  }
+  .modal h3{
+    font-family:'Playfair Display', serif;
+    color:var(--pink-deep);
+    margin-top:0;
+  }
+  .modal label{
+    display:block;
+    font-size:0.8rem;
+    color:var(--text-soft);
+    margin:0.8rem 0 0.3rem;
+  }
+  .modal input[type="text"],
+  .modal input[type="date"],
+  .modal textarea,
+  .modal input[type="file"]{
+    width:100%;
+    padding:0.6rem 0.7rem;
+    border:1.5px solid var(--pink-light);
+    border-radius:10px;
+    font-family:'Poppins', sans-serif;
+    font-size:0.9rem;
+    color:var(--text);
+    background:var(--cream);
+  }
+  .modal textarea{ resize:vertical; }
+  .modal input:focus, .modal textarea:focus{
+    outline:2px solid var(--pink-hot);
+    outline-offset:1px;
+  }
+  .photo-preview{
+    margin-top:0.7rem;
+    width:100%;
+    max-height:220px;
+    object-fit:cover;
+    border-radius:12px;
+  }
+  .modal-actions{
+    display:flex;
+    justify-content:flex-end;
+    gap:0.6rem;
+    margin-top:1.4rem;
+  }
+  .btn-primary, .btn-secondary, .btn-danger{
+    font-family:'Poppins', sans-serif;
+    font-size:0.85rem;
+    padding:0.55rem 1.1rem;
+    border-radius:999px;
+    border:none;
+    cursor:pointer;
+    font-weight:500;
+  }
+  .btn-primary{ background:linear-gradient(135deg, var(--pink-hot), var(--pink-deep)); color:#fff; }
+  .btn-secondary{ background:var(--pink-light); color:var(--pink-deep); }
+  .btn-danger{ background:#fff0f0; color:#c0392b; border:1px solid #f3c9c9; }
+  .btn-primary:hover, .btn-secondary:hover{ filter:brightness(1.06); }
+
+  .modal-close{
+    position:absolute;
+    top:0.8rem; right:0.9rem;
+    background:none;
+    border:none;
+    font-size:1.4rem;
+    color:var(--text-soft);
+    cursor:pointer;
+    line-height:1;
+  }
+  .lightbox{ max-width:480px; text-align:center; }
+  .lightbox img{
+    width:100%;
+    max-height:50vh;
+    object-fit:contain;
+    border-radius:14px;
+    background:var(--pink-light);
+  }
+  .lightbox-date{ font-size:0.78rem; color:var(--text-soft); font-style:italic; margin:0.7rem 0 0.2rem; }
+  .lightbox-desc{ font-size:0.95rem; color:var(--text); margin:0.2rem 0 0; }
+  .lightbox .modal-actions{ justify-content:center; }
+
+  footer{
+    text-align:center;
+    font-size:0.78rem;
+    color:var(--text-soft);
+    padding:1.5rem;
+    position:relative;
+    z-index:2;
+  }
+
+  @media (max-width:480px){
+    .hero{ padding:3.5rem 1rem 2.6rem; }
+    .fab span.label{ display:none; }
+    .fab{ padding:0.95rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="floating-hearts" id="floatingHearts" aria-hidden="true"></div>
+
+<header class="hero">
+  <svg class="hero-decor-line" viewBox="0 0 120 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M2 10 C 30 -5, 90 -5, 118 10" stroke="#ffffff" stroke-width="1.5" fill="none" opacity="0.7"/>
+  </svg>
+  <button class="edit-hero-btn" id="editHeroBtn" title="Edit info pasangan" aria-label="Edit info pasangan">&#9998;</button>
+  <h1 class="couple-names" id="coupleNames">Andi &amp; Sari</h1>
+  <p class="since-date" id="sinceDateText">Bersama sejak 14 Februari 2020</p>
+  <div class="duration-badge">
+    <span class="pulse-heart">💗</span>
+    <span id="durationText">menghitung...</span>
+  </div>
+</header>
+
+<div class="divider" aria-hidden="true">
+  <svg viewBox="0 0 140 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M2 12 Q 35 -4, 70 12 T 138 12" stroke="#ff69b4" stroke-width="1.4" fill="none" opacity="0.5"/>
+    <text x="60" y="17" font-size="12" fill="#ff69b4" opacity="0.6">♥</text>
+  </svg>
+</div>
+
+<main>
+  <section class="gallery-section">
+    <div class="gallery-header">
+      <h2>Galeri Kenangan</h2>
+      <div class="gallery-controls">
+        <span class="counter" id="photoCounter">0 kenangan</span>
+        <select id="sortSelect" aria-label="Urutkan foto">
+          <option value="newest">Terbaru</option>
+          <option value="oldest">Terlama</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="gallery-grid" id="galleryGrid"></div>
+    <p class="empty-state" id="emptyState">Belum ada kenangan tersimpan.<br>Yuk tambahkan foto pertama kalian! 💕</p>
+  </section>
+</main>
+
+<button class="fab" id="addPhotoBtn" aria-label="Tambah Kenangan">
+  <span class="plus">+</span><span class="label">Tambah Kenangan</span>
+</button>
+
+<footer>Dibuat dengan 💕 &mdash; Kenangan Kita</footer>
+
+<!-- Modal: Edit Hero -->
+<div class="modal-overlay" id="heroModal">
+  <div class="modal">
+    <button class="modal-close" data-close="heroModal" aria-label="Tutup">&times;</button>
+    <h3>Edit Info Pasangan</h3>
+    <label for="inputCoupleNames">Nama Pasangan</label>
+    <input type="text" id="inputCoupleNames" placeholder="Contoh: Andi &amp; Sari">
+    <label for="inputSinceDate">Tanggal Jadian</label>
+    <input type="date" id="inputSinceDate">
+    <div class="modal-actions">
+      <button class="btn-secondary" data-close="heroModal">Batal</button>
+      <button class="btn-primary" id="saveHeroBtn">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Add/Edit Photo -->
+<div class="modal-overlay" id="photoFormModal">
+  <div class="modal">
+    <button class="modal-close" data-close="photoFormModal" aria-label="Tutup">&times;</button>
+    <h3 id="photoFormTitle">Tambah Kenangan Baru</h3>
+    <label for="inputPhotoFile">Foto</label>
+    <input type="file" id="inputPhotoFile" accept="image/*">
+    <img id="photoPreview" class="photo-preview" hidden alt="Pratinjau foto">
+    <label for="inputPhotoDesc">Cerita / Deskripsi</label>
+    <textarea id="inputPhotoDesc" rows="3" placeholder="Ceritakan momen ini..."></textarea>
+    <label for="inputPhotoDate">Tanggal Foto (opsional)</label>
+    <input type="date" id="inputPhotoDate">
+    <div class="modal-actions">
+      <button class="btn-secondary" data-close="photoFormModal">Batal</button>
+      <button class="btn-primary" id="savePhotoBtn">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Lightbox -->
+<div class="modal-overlay" id="lightboxModal">
+  <div class="modal lightbox">
+    <button class="modal-close" data-close="lightboxModal" aria-label="Tutup">&times;</button>
+    <img id="lightboxImg" src="" alt="Foto kenangan">
+    <p class="lightbox-date" id="lightboxDate"></p>
+    <p class="lightbox-desc" id="lightboxDesc"></p>
+    <div class="modal-actions">
+      <button class="btn-secondary" id="lightboxEditBtn">&#9998; Edit</button>
+      <button class="btn-danger" id="lightboxDeleteBtn">&#128465; Hapus</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  const INFO_KEY = 'kenanganKita_info';
+  const PHOTOS_KEY = 'kenanganKita_photos';
+
+  const defaultInfo = { names: 'Andi & Sari', sinceDate: '2020-02-14' };
+
+  function loadInfo(){
+    try{
+      const raw = localStorage.getItem(INFO_KEY);
+      return raw ? JSON.parse(raw) : { ...defaultInfo };
+    }catch(e){ return { ...defaultInfo }; }
+  }
+  function saveInfo(info){ localStorage.setItem(INFO_KEY, JSON.stringify(info)); }
+
+  function loadPhotos(){
+    try{
+      const raw = localStorage.getItem(PHOTOS_KEY);
+      return raw ? JSON.parse(raw) : [];
+    }catch(e){ return []; }
+  }
+  function savePhotos(photos){ localStorage.setItem(PHOTOS_KEY, JSON.stringify(photos)); }
+
+  let info = loadInfo();
+  let photos = loadPhotos();
+  let currentSort = 'newest';
+  let editingPhotoId = null;
+  let lightboxPhotoId = null;
+  let pendingImageData = null;
+
+  // ---------- Hero ----------
+  const coupleNamesEl = document.getElementById('coupleNames');
+  const sinceDateTextEl = document.getElementById('sinceDateText');
+  const durationTextEl = document.getElementById('durationText');
+
+  function formatDateID(dateStr){
+    const months = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+    const d = new Date(dateStr + 'T00:00:00');
+    if(isNaN(d)) return dateStr;
+    return `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
+  }
+
+  function computeDuration(sinceDateStr){
+    const start = new Date(sinceDateStr + 'T00:00:00');
+    const now = new Date();
+    if(isNaN(start)) return 'tanggal tidak valid';
+    if(start > now) return 'tanggal masih di masa depan';
+
+    let years = now.getFullYear() - start.getFullYear();
+    let months = now.getMonth() - start.getMonth();
+    let days = now.getDate() - start.getDate();
+
+    if(days < 0){
+      months -= 1;
+      const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+      days += prevMonth.getDate();
+    }
+    if(months < 0){
+      years -= 1;
+      months += 12;
+    }
+    const parts = [];
+    parts.push(`${years} tahun`);
+    parts.push(`${months} bulan`);
+    parts.push(`${days} hari`);
+    return `Sudah bersama selama ${parts.join(' ')}`;
+  }
+
+  function renderHero(){
+    coupleNamesEl.textContent = info.names;
+    sinceDateTextEl.textContent = `Bersama sejak ${formatDateID(info.sinceDate)}`;
+    durationTextEl.textContent = computeDuration(info.sinceDate);
+  }
+
+  // ---------- Gallery ----------
+  const galleryGrid = document.getElementById('galleryGrid');
+  const emptyState = document.getElementById('emptyState');
+  const photoCounter = document.getElementById('photoCounter');
+  const sortSelect = document.getElementById('sortSelect');
+
+  function sortedPhotos(){
+    const arr = [...photos];
+    arr.sort((a,b) => {
+      const da = a.date ? new Date(a.date) : new Date(a.createdAt);
+      const db = b.date ? new Date(b.date) : new Date(b.createdAt);
+      return currentSort === 'newest' ? db - da : da - db;
+    });
+    return arr;
+  }
+
+  function escapeHTML(str){
+    const div = document.createElement('div');
+    div.textContent = str || '';
+    return div.innerHTML;
+  }
+
+  function renderGallery(){
+    galleryGrid.innerHTML = '';
+    const list = sortedPhotos();
+
+    photoCounter.textContent = `${photos.length} kenangan`;
+    emptyState.style.display = photos.length === 0 ? 'block' : 'none';
+
+    list.forEach(photo => {
+      const card = document.createElement('div');
+      card.className = 'photo-card';
+      card.dataset.id = photo.id;
+      card.innerHTML = `
+        <div class="photo-img-wrap">
+          <img src="${photo.image}" alt="${escapeHTML(photo.desc).slice(0,60)}" loading="lazy">
+          <div class="overlay"></div>
+        </div>
+        <div class="photo-caption">
+          <p class="desc">${escapeHTML(photo.desc) || '<em>Tanpa cerita</em>'}</p>
+          ${photo.date ? `<p class="date">${formatDateID(photo.date)}</p>` : ''}
+        </div>
+      `;
+      card.addEventListener('click', () => openLightbox(photo.id));
+      galleryGrid.appendChild(card);
+    });
+
+    observeCards();
+  }
+
+  let observer;
+  function observeCards(){
+    if(observer) observer.disconnect();
+    observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('in-view');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.photo-card').forEach(card => observer.observe(card));
+  }
+
+  sortSelect.addEventListener('change', () => {
+    currentSort = sortSelect.value;
+    renderGallery();
+  });
+
+  // ---------- Modal helpers ----------
+  function openModal(id){ document.getElementById(id).classList.add('open'); }
+  function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+
+  document.querySelectorAll('[data-close]').forEach(btn => {
+    btn.addEventListener('click', () => closeModal(btn.dataset.close));
+  });
+  document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', (e) => {
+      if(e.target === overlay) overlay.classList.remove('open');
+    });
+  });
+  document.addEventListener('keydown', (e) => {
+    if(e.key === 'Escape'){
+      document.querySelectorAll('.modal-overlay.open').forEach(o => o.classList.remove('open'));
+    }
+  });
+
+  // ---------- Edit Hero ----------
+  const editHeroBtn = document.getElementById('editHeroBtn');
+  const inputCoupleNames = document.getElementById('inputCoupleNames');
+  const inputSinceDate = document.getElementById('inputSinceDate');
+  const saveHeroBtn = document.getElementById('saveHeroBtn');
+
+  editHeroBtn.addEventListener('click', () => {
+    inputCoupleNames.value = info.names;
+    inputSinceDate.value = info.sinceDate;
+    openModal('heroModal');
+  });
+
+  saveHeroBtn.addEventListener('click', () => {
+    const names = inputCoupleNames.value.trim();
+    const date = inputSinceDate.value;
+    if(!names || !date){
+      alert('Mohon isi nama pasangan dan tanggal jadian.');
+      return;
+    }
+    info = { names, sinceDate: date };
+    saveInfo(info);
+    renderHero();
+    closeModal('heroModal');
+  });
+
+  // ---------- Add/Edit Photo ----------
+  const addPhotoBtn = document.getElementById('addPhotoBtn');
+  const photoFormTitle = document.getElementById('photoFormTitle');
+  const inputPhotoFile = document.getElementById('inputPhotoFile');
+  const photoPreview = document.getElementById('photoPreview');
+  const inputPhotoDesc = document.getElementById('inputPhotoDesc');
+  const inputPhotoDate = document.getElementById('inputPhotoDate');
+  const savePhotoBtn = document.getElementById('savePhotoBtn');
+
+  function resetPhotoForm(){
+    editingPhotoId = null;
+    pendingImageData = null;
+    inputPhotoFile.value = '';
+    inputPhotoDesc.value = '';
+    inputPhotoDate.value = '';
+    photoPreview.hidden = true;
+    photoPreview.src = '';
+    photoFormTitle.textContent = 'Tambah Kenangan Baru';
+  }
+
+  addPhotoBtn.addEventListener('click', () => {
+    resetPhotoForm();
+    openModal('photoFormModal');
+  });
+
+  inputPhotoFile.addEventListener('change', () => {
+    const file = inputPhotoFile.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      pendingImageData = e.target.result;
+      photoPreview.src = pendingImageData;
+      photoPreview.hidden = false;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  savePhotoBtn.addEventListener('click', () => {
+    const desc = inputPhotoDesc.value.trim();
+    const date = inputPhotoDate.value;
+
+    if(editingPhotoId){
+      const photo = photos.find(p => p.id === editingPhotoId);
+      if(!photo) return;
+      photo.desc = desc;
+      photo.date = date;
+      if(pendingImageData) photo.image = pendingImageData;
+    } else {
+      if(!pendingImageData){
+        alert('Mohon pilih foto terlebih dahulu.');
+        return;
+      }
+      photos.push({
+        id: 'p_' + Date.now() + '_' + Math.random().toString(36).slice(2,7),
+        image: pendingImageData,
+        desc,
+        date,
+        createdAt: new Date().toISOString()
+      });
+    }
+    savePhotos(photos);
+    renderGallery();
+    closeModal('photoFormModal');
+    resetPhotoForm();
+  });
+
+  // ---------- Lightbox ----------
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxDate = document.getElementById('lightboxDate');
+  const lightboxDesc = document.getElementById('lightboxDesc');
+  const lightboxEditBtn = document.getElementById('lightboxEditBtn');
+  const lightboxDeleteBtn = document.getElementById('lightboxDeleteBtn');
+
+  function openLightbox(id){
+    const photo = photos.find(p => p.id === id);
+    if(!photo) return;
+    lightboxPhotoId = id;
+    lightboxImg.src = photo.image;
+    lightboxDesc.textContent = photo.desc || 'Tanpa cerita';
+    lightboxDate.textContent = photo.date ? formatDateID(photo.date) : '';
+    openModal('lightboxModal');
+  }
+
+  lightboxEditBtn.addEventListener('click', () => {
+    const photo = photos.find(p => p.id === lightboxPhotoId);
+    if(!photo) return;
+    editingPhotoId = photo.id;
+    pendingImageData = null;
+    inputPhotoFile.value = '';
+    inputPhotoDesc.value = photo.desc || '';
+    inputPhotoDate.value = photo.date || '';
+    photoPreview.src = photo.image;
+    photoPreview.hidden = false;
+    photoFormTitle.textContent = 'Edit Kenangan';
+    closeModal('lightboxModal');
+    openModal('photoFormModal');
+  });
+
+  lightboxDeleteBtn.addEventListener('click', () => {
+    if(!lightboxPhotoId) return;
+    if(!confirm('Hapus kenangan ini? Tindakan ini tidak bisa dibatalkan.')) return;
+    photos = photos.filter(p => p.id !== lightboxPhotoId);
+    savePhotos(photos);
+    renderGallery();
+    closeModal('lightboxModal');
+  });
+
+  // ---------- Floating hearts ----------
+  function spawnHearts(){
+    const container = document.getElementById('floatingHearts');
+    const symbols = ['💗','💕','♥','💖'];
+    const count = window.innerWidth < 500 ? 6 : 10;
+    for(let i = 0; i < count; i++){
+      const span = document.createElement('span');
+      span.className = 'heart-particle';
+      span.textContent = symbols[i % symbols.length];
+      span.style.left = Math.random() * 100 + 'vw';
+      const duration = 10 + Math.random() * 10;
+      span.style.animationDuration = duration + 's';
+      span.style.animationDelay = (Math.random() * duration) + 's';
+      span.style.fontSize = (0.9 + Math.random() * 1.1) + 'rem';
+      container.appendChild(span);
+    }
+  }
+
+  // ---------- Init ----------
+  function init(){
+    renderHero();
+    renderGallery();
+    spawnHearts();
+    setInterval(renderHero, 60 * 60 * 1000); // refresh duration hourly
+  }
+
+  init();
+})();
+</script>
+
+</body>
+</html>
